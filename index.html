@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#5b4bdb"><title>StudyMate LPU - Peer Study Partner Finder</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"><style>
+/*
+  StudyMate LPU - Shared Stylesheet (LPU Spirit Theme)
+*/
+:root {
+  --primary: #F47B20;
+  --secondary: #1F3A6E;
+  --accent: #FFC83D;
+  --bg: #FFF9F2;
+  --text: #1C1C28;
+  --card: #FFFFFF;
+  --muted: #64748B;
+  --border: #E5E7EB;
+  --danger: #EF4444;
+  --success: #10B981;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; font-size: 0.92rem; }
+.container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+
+/* Navbar */
+.navbar { background: var(--card); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 20; }
+.nav-wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { font-size: 1.25rem; font-weight: 700; color: var(--secondary); display: flex; align-items: center; gap: 8px; }
+.brand span { color: var(--primary); }
+.nav-links { display: flex; align-items: center; gap: 12px; list-style: none; }
+.nav-link { padding: 6px 10px; border-radius: 8px; font-weight: 500; font-size: 0.9rem; }
+.nav-link:hover, .nav-link.active { background: #FFF0E5; color: var(--primary); }
+.nav-badge { background: var(--danger); color: #fff; font-size: 0.7rem; padding: 2px 6px; border-radius: 99px; font-weight: 700; }
+.nav-toggle { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+
+/* Buttons & Badges */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 16px; border-radius: 8px; border: 1px solid transparent; font-weight: 600; cursor: pointer; transition: 0.2s; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.btn-secondary { background: var(--secondary); color: #fff; }
+.btn-outline { background: transparent; border-color: var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-sm { padding: 5px 10px; font-size: 0.82rem; }
+.btn-block { width: 100%; }
+
+.badge { display: inline-block; padding: 3px 9px; border-radius: 99px; font-size: 0.75rem; font-weight: 600; background: #E9EEF7; color: var(--secondary); }
+.badge-match { background: var(--primary); color: #fff; }
+.badge-success { background: #D1FAE5; color: #065F46; }
+.badge-danger { background: #FEE2E2; color: #991B1B; }
+
+/* Cards & Grids */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); transition: 0.2s; }
+.card:hover { box-shadow: 0 6px 16px rgba(31,58,110,0.08); }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+
+/* Forms */
+.form-group { margin-bottom: 14px; }
+.form-label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 4px; }
+.form-control { width: 100%; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+.form-control:focus { outline: none; border-color: var(--primary); }
+.error-box { background: #FEE2E2; color: #991B1B; padding: 10px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 12px; display: none; }
+.success-box { background: #D1FAE5; color: #065F46; padding: 10px; border-radius: 8px; font-size: 0.85rem; margin-bottom: 12px; display: none; }
+
+/* Hero & Sections */
+.hero { text-align: center; padding: 48px 16px; }
+.hero h1 { font-size: 2.2rem; color: var(--secondary); margin-bottom: 12px; }
+.hero h1 span { color: var(--primary); }
+.hero p { color: var(--muted); max-width: 600px; margin: 0 auto 20px; }
+.page-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin: 24px 0 16px; }
+.page-head h1 { font-size: 1.5rem; color: var(--secondary); }
+
+/* Tags & Progress */
+.tag-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tag { font-size: 0.76rem; padding: 3px 8px; border-radius: 6px; font-weight: 500; }
+.tag.need { background: #FFF0E5; color: #C2580A; }
+.tag.teach { background: #D1FAE5; color: #065F46; }
+.progress-bar { height: 10px; background: var(--border); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+.progress-fill { height: 100%; background: var(--primary); }
+
+/* Availability Grid */
+.avail-table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+.avail-table th, .avail-table td { border: 1px solid var(--border); padding: 7px; text-align: center; font-size: 0.82rem; }
+.avail-table th { background: #E9EEF7; color: var(--secondary); }
+.avail-cell { cursor: pointer; user-select: none; }
+.avail-cell.active { background: var(--primary); color: #fff; font-weight: 700; }
+
+/* Tabs & Empty State */
+.tabs { display: flex; gap: 8px; border-bottom: 2px solid var(--border); margin-bottom: 16px; }
+.tab-btn { padding: 8px 14px; background: none; border: none; border-bottom: 3px solid transparent; font-weight: 600; color: var(--muted); cursor: pointer; margin-bottom: -2px; }
+.tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+.empty-state { text-align: center; padding: 36px 16px; background: var(--card); border: 1px dashed var(--border); border-radius: 12px; color: var(--muted); }
+
+/* Chat */
+.chat-box { display: grid; grid-template-columns: 260px 1fr; height: 500px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.chat-sidebar { border-right: 1px solid var(--border); overflow-y: auto; }
+.chat-item { padding: 12px; border-bottom: 1px solid var(--border); cursor: pointer; display: flex; align-items: center; gap: 10px; }
+.chat-item:hover, .chat-item.active { background: #FFF0E5; }
+.chat-main { display: flex; flex-direction: column; background: #FAFAFA; }
+.chat-header { padding: 12px 16px; background: #fff; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.chat-messages { flex: 1; padding: 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+.bubble { max-width: 72%; padding: 8px 12px; border-radius: 10px; font-size: 0.9rem; }
+.bubble.sent { align-self: flex-end; background: var(--primary); color: #fff; }
+.bubble.received { align-self: flex-start; background: #fff; border: 1px solid var(--border); }
+.bubble-time { font-size: 0.68rem; opacity: 0.75; margin-top: 3px; text-align: right; }
+.chat-input { display: flex; gap: 8px; padding: 12px; background: #fff; border-top: 1px solid var(--border); }
+
+/* Modal */
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+.modal-overlay.active { display: flex; }
+.modal { background: #fff; border-radius: 12px; width: 100%; max-width: 440px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+
+/* Mobile */
+@media (max-width: 768px) {
+  .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; background: #fff; flex-direction: column; padding: 16px; border-bottom: 1px solid var(--border); align-items: stretch; }
+  .nav-links.show { display: flex; }
+  .nav-toggle { display: block; }
+  .chat-box { grid-template-columns: 1fr; height: auto; }
+  .chat-messages { min-height: 280px; }
+}
+
+</style></head><body><div id="app"></div>
+<script>
+/*
+  StudyMate LPU - localStorage Helper Functions
+  Reads and writes simple JSON arrays (users, requests, messages, blocks, reports).
+*/
+
+// Reads a JSON array from localStorage by key
+function readData(key) {
+  var raw = localStorage.getItem(key);
+  return raw ? JSON.parse(raw) : [];
+}
+
+// Saves a JSON array to localStorage by key
+function saveData(key, list) {
+  localStorage.setItem(key, JSON.stringify(list));
+}
+
+// Shortcut getters and setters for each data array
+function getUsers() { return readData('sm_users'); }
+function saveUsers(list) { saveData('sm_users', list); }
+
+function getRequests() { return readData('sm_requests'); }
+function saveRequests(list) { saveData('sm_requests', list); }
+
+function getMessages() { return readData('sm_messages'); }
+function saveMessages(list) { saveData('sm_messages', list); }
+
+function getBlocks() { return readData('sm_blocks'); }
+function saveBlocks(list) { saveData('sm_blocks', list); }
+
+function getReports() { return readData('sm_reports'); }
+function saveReports(list) { saveData('sm_reports', list); }
+
+// Gets the currently logged-in user object
+function getCurrentUser() {
+  var raw = localStorage.getItem('sm_current_user');
+  return raw ? JSON.parse(raw) : null;
+}
+
+// Saves the logged-in user object
+function setCurrentUser(user) {
+  localStorage.setItem('sm_current_user', JSON.stringify(user));
+}
+
+// Logs out by clearing the current user key
+function clearCurrentUser() {
+  localStorage.removeItem('sm_current_user');
+}
+
+// Checks if two users have blocked each other
+function isUserBlocked(id1, id2) {
+  return getBlocks().some(function(b) {
+    return (b.blockerId === id1 && b.blockedId === id2) ||
+           (b.blockerId === id2 && b.blockedId === id1);
+  });
+}
+
+// Adds a block record between blocker and target user
+function blockUser(blockerId, blockedId) {
+  var blocks = getBlocks();
+  blocks.push({ id: 'b_' + Date.now(), blockerId: blockerId, blockedId: blockedId });
+  saveBlocks(blocks);
+}
+
+// Removes a block record
+function unblockUser(blockerId, blockedId) {
+  var updated = getBlocks().filter(function(b) {
+    return !(b.blockerId === blockerId && b.blockedId === blockedId);
+  });
+  saveBlocks(updated);
+}
+
+// Loads seed data into localStorage on first visit
+function initStorage() {
+  if (getUsers().length === 0) saveUsers(SEED_STUDENTS);
+  if (getRequests().length === 0) saveRequests(SEED_REQUESTS);
+  if (getMessages().length === 0) saveMessages(SEED_MESSAGES);
+}
+
+
+/*
+  StudyMate LPU - Seed Data (12 dummy student profiles + initial requests & messages)
+*/
+
+var SEED_STUDENTS = [
+  {
+    id: "u1", name: "Aman Sharma", email: "demo@lpu.in", password: "123456", regNo: "12204592",
+    program: "B.Tech CSE", year: "3rd Year", avatar: "👨‍💻",
+    bio: "CSE 3rd year student preparing for DSA & Web Development placements.",
+    subjectsNeedHelp: [{ subject: "Data Structures", level: "Intermediate" }, { subject: "Operating Systems", level: "Beginner" }],
+    subjectsCanTeach: [{ subject: "Web Development", level: "Advanced" }, { subject: "Python", level: "Intermediate" }],
+    preferences: { mode: "Both", location: "Central Library", groupSize: "1-on-1", studyStyle: "Discussion", language: "English" },
+    availability: { Mon: ["Evening", "Night"], Wed: ["Evening"], Sat: ["Morning", "Afternoon"], Sun: ["Evening"] },
+    settings: { visibility: "Everyone", showEmail: true, showRegNo: false, allowRequestsFrom: "Everyone" }
+  },
+  {
+    id: "u2", name: "Simran Kaur", email: "simran@lpu.in", password: "123456", regNo: "12208112",
+    program: "B.Tech CSE", year: "3rd Year", avatar: "👩‍💻",
+    bio: "Love competitive programming! Happy to swap DSA help for Web Dev.",
+    subjectsNeedHelp: [{ subject: "Web Development", level: "Beginner" }],
+    subjectsCanTeach: [{ subject: "Data Structures", level: "Advanced" }, { subject: "C++", level: "Advanced" }],
+    preferences: { mode: "Both", location: "Central Library", groupSize: "1-on-1", studyStyle: "Discussion", language: "English" },
+    availability: { Mon: ["Evening", "Night"], Wed: ["Evening"], Sat: ["Morning", "Afternoon"], Sun: ["Afternoon"] },
+    settings: { visibility: "Everyone", showEmail: true, showRegNo: true, allowRequestsFrom: "Everyone" }
+  },
+  {
+    id: "u3", name: "Rohan Varma", email: "rohan@lpu.in", password: "123456", regNo: "12109823",
+    program: "B.Tech CSE", year: "4th Year", avatar: "🧑‍🎓",
+    bio: "Final year placement prep. Strong in OS and DBMS.",
+    subjectsNeedHelp: [{ subject: "Machine Learning", level: "Beginner" }],
+    subjectsCanTeach: [{ subject: "Operating Systems", level: "Advanced" }, { subject: "DBMS", level: "Advanced" }],
+    preferences: { mode: "Offline", location: "Block 34", groupSize: "Small Group", studyStyle: "Quiet", language: "English" },
+    availability: { Mon: ["Afternoon"], Wed: ["Evening"], Sat: ["Morning", "Afternoon"] },
+    settings: { visibility: "Everyone", showEmail: false, showRegNo: false, allowRequestsFrom: "Everyone" }
+  },
+  {
+    id: "u4", name: "Priya Nair", email: "priya@lpu.in", password: "123456", regNo: "12301290",
+    program: "B.Sc Data Science", year: "2nd Year", avatar: "🔬",
+    bio: "Data Science student looking for Python & Maths study partners.",
+    subjectsNeedHelp: [{ subject: "Python", level: "Intermediate" }],
+    subjectsCanTeach: [{ subject: "Machine Learning", level: "Intermediate" }, { subject: "Statistics", level: "Advanced" }],
+    preferences: { mode: "Online", location: "Google Meet", groupSize: "1-on-1", studyStyle: "Quiz", language: "English" },
+    availability: { Tue: ["Evening"], Thu: ["Evening"], Sun: ["Morning", "Afternoon"] },
+    settings: { visibility: "Everyone", showEmail: true, showRegNo: false, allowRequestsFrom: "Everyone" }
+  },
+  {
+    id: "u5", name: "Gurpreet Singh", email: "gurpreet@lpu.in", password: "123456", regNo: "12211904",
+    program: "B.Tech ECE", year: "3rd Year", avatar: "⚡",
+    bio: "ECE student at Boys Hostel 4 preparing for semester exams.",
+    subjectsNeedHelp: [{ subject: "C++", level: "Beginner" }],
+    subjectsCanTeach: [{ subject: "Digital Electronics", level: "Intermediate" }],
+    preferences: { mode: "Offline", location: "Hostel", groupSize: "Small Group", studyStyle: "Exam Sprint", language: "Punjabi" },
+    availability: { Mon: ["Night"], Tue: ["Night"], Fri: ["Night"] },
+    settings: { visibility: "Everyone", showEmail: true, showRegNo: true, allowRequestsFrom: "Everyone" }
+  },
+  {
+    id: "u6", name: "Ananya Deshmukh", email: "ananya@lpu.in", password: "123456", regNo: "12304851",
+    program: "BCA", year: "2nd Year", avatar: "🎨",
+    bio: "UI/UX designer learning JavaScript and SQL.",
+    subjectsNeedHelp: [{ subject: "Web Development", level: "Beginner" }, { subject: "DBMS", level: "Beginner" }],
+    subjectsCanTeach: [{ subject: "UI/UX Design", level: "Advanced" }],
+    preferences: { mode: "Both", location: "UniMall", groupSize: "1-on-1", studyStyle: "Discussion", language: "Hindi" },
+    availability: { Wed: ["Afternoon"], Fri: ["Evening"], Sat: ["Morning"] },
+    settings: { visibility: "Everyone", showEmail: true, showRegNo: false, allowRequestsFrom: "Everyone" }
+  },
+  {
+    id: "u7", name: "Mohit Aggarwal", email: "mohit@lpu.in", password: "123456", regNo: "12401923",
+    program: "MBA", year: "1st Year", avatar: "📊",
+    bio: "MBA student studying Business Analytics & Python.",
+    subjectsNeedHelp: [{ subject: "Python", level: "Beginner" }],
+    subjectsCanTeach: [{ subject: "Accounting", level: "Advanced" }],
+    preferences: { mode: "Offline", location: "Central Library", groupSize: "Small Group", studyStyle: "Quiet", language: "English" },
+    availability: { Mon: ["Morning"], Thu: ["Morning"], Sat: ["Afternoon"] },
+    settings: { visibility: "Everyone", showEmail: false, showRegNo: false, allowRequestsFrom: "Everyone" }
+  },
+  {
+    id: "u8", name: "Kavya Patel", email: "kavya@lpu.in", password: "123456", regNo: "12308944",
+    program: "B.Tech CSE", year: "2nd Year", avatar: "👩‍🎓",
+    bio: "Preparing for hackathons and weekend problem solving.",
+    subjectsNeedHelp: [{ subject: "Operating Systems", level: "Beginner" }],
+    subjectsCanTeach: [{ subject: "Data Structures", level: "Intermediate" }],
+    preferences: { mode: "Both", location: "Central Library", groupSize: "1-on-1", studyStyle: "Discussion", language: "English" },
+    availability: { Mon: ["Evening"], Sat: ["Morning", "Evening"], Sun: ["Evening"] },
+    settings: { visibility: "Everyone", showEmail: true, showRegNo: true, allowRequestsFrom: "Everyone" }
+  },
+  {
+    id: "u9", name: "Arjun Reddy", email: "arjun@lpu.in", password: "123456", regNo: "12319022",
+    program: "MCA", year: "2nd Year", avatar: "💻",
+    bio: "MCA student focusing on Java backend and SQL.",
+    subjectsNeedHelp: [{ subject: "Machine Learning", level: "Beginner" }],
+    subjectsCanTeach: [{ subject: "Java", level: "Advanced" }, { subject: "DBMS", level: "Advanced" }],
+    preferences: { mode: "Online", location: "Google Meet", groupSize: "1-on-1", studyStyle: "Quiet", language: "English" },
+    availability: { Tue: ["Night"], Thu: ["Night"], Sun: ["Night"] },
+    settings: { visibility: "Everyone", showEmail: true, showRegNo: false, allowRequestsFrom: "Everyone" }
+  },
+  {
+    id: "u10", name: "Neha Joshi", email: "neha@lpu.in", password: "123456", regNo: "12402198",
+    program: "B.Tech CSE", year: "1st Year", avatar: "✨",
+    bio: "1st year fresher looking for help with C++ and Maths.",
+    subjectsNeedHelp: [{ subject: "C++", level: "Beginner" }],
+    subjectsCanTeach: [{ subject: "Web Development", level: "Beginner" }],
+    preferences: { mode: "Offline", location: "Central Library", groupSize: "1-on-1", studyStyle: "Quiz", language: "Hindi" },
+    availability: { Mon: ["Afternoon"], Thu: ["Evening"], Sat: ["Morning"] },
+    settings: { visibility: "Everyone", showEmail: false, showRegNo: false, allowRequestsFrom: "Everyone" }
+  },
+  {
+    id: "u11", name: "Jaspreet Gill", email: "jaspreet@lpu.in", password: "123456", regNo: "12209144",
+    program: "B.Tech IT", year: "3rd Year", avatar: "🚀",
+    bio: "IT student interested in Computer Networks and Python.",
+    subjectsNeedHelp: [{ subject: "Operating Systems", level: "Intermediate" }],
+    subjectsCanTeach: [{ subject: "Computer Networks", level: "Advanced" }, { subject: "Python", level: "Intermediate" }],
+    preferences: { mode: "Both", location: "Central Library", groupSize: "1-on-1", studyStyle: "Quiet", language: "English" },
+    availability: { Mon: ["Evening"], Wed: ["Night"], Sun: ["Afternoon"] },
+    settings: { visibility: "Everyone", showEmail: true, showRegNo: true, allowRequestsFrom: "Everyone" }
+  },
+  {
+    id: "u12", name: "Tanya Sen", email: "tanya@lpu.in", password: "123456", regNo: "12307712",
+    program: "B.Com (Hons)", year: "2nd Year", avatar: "📚",
+    bio: "B.Com student preparing for Finance & Analytics.",
+    subjectsNeedHelp: [{ subject: "Statistics", level: "Beginner" }],
+    subjectsCanTeach: [{ subject: "Accounting", level: "Advanced" }],
+    preferences: { mode: "Offline", location: "UniMall", groupSize: "Small Group", studyStyle: "Discussion", language: "English" },
+    availability: { Tue: ["Afternoon"], Sat: ["Morning"] },
+    settings: { visibility: "Everyone", showEmail: true, showRegNo: false, allowRequestsFrom: "Everyone" }
+  }
+];
+
+var SEED_REQUESTS = [
+  { id: "r1", senderId: "u2", receiverId: "u1", message: "Hey Aman! Let's swap DSA and Web Dev notes.", status: "Accepted", createdAt: new Date().toISOString() },
+  { id: "r2", senderId: "u3", receiverId: "u1", message: "Hi Aman, want to revise OS together on Saturday?", status: "Pending", createdAt: new Date().toISOString() },
+  { id: "r3", senderId: "u1", receiverId: "u4", message: "Hi Priya, let's practice Python on Google Meet!", status: "Pending", createdAt: new Date().toISOString() }
+];
+
+var SEED_MESSAGES = [
+  { id: "m1", senderId: "u2", receiverId: "u1", text: "Hi Aman! Ready to study at Central Library at 5 PM?", timestamp: new Date().toISOString() },
+  { id: "m2", senderId: "u1", receiverId: "u2", text: "Yes Simran, see you on the 3rd floor!", timestamp: new Date().toISOString() }
+];
+
+
+/*
+  StudyMate LPU - Authentication & Navigation Module
+  Handles signup, login, logout, page protection, and shared navbar rendering.
+*/
+
+// Registers a new LPU student after basic validation
+function signupUser(name, email, password, regNo, program, year) {
+  var cleanEmail = email.trim().toLowerCase();
+  if (!name.trim() || !regNo.trim()) return { ok: false, msg: 'Please fill all required fields.' };
+  if (!cleanEmail.endsWith('@lpu.in')) return { ok: false, msg: 'Email must end with @lpu.in' };
+  if (password.length < 6) return { ok: false, msg: 'Password must be at least 6 characters.' };
+
+  var users = getUsers();
+  if (users.some(function(u) { return u.email === cleanEmail; })) {
+    return { ok: false, msg: 'This @lpu.in email is already registered.' };
+  }
+
+  var newUser = {
+    id: 'u_' + Date.now(), name: name.trim(), email: cleanEmail, password: password,
+    regNo: regNo.trim(), program: program, year: year, avatar: '🎓', bio: 'LPU student looking for study partners.',
+    subjectsNeedHelp: [], subjectsCanTeach: [],
+    preferences: { mode: 'Both', location: 'Central Library', groupSize: '1-on-1', studyStyle: 'Discussion', language: 'English' },
+    availability: { Mon: ['Evening'], Wed: ['Evening'], Sat: ['Afternoon'] },
+    settings: { visibility: 'Everyone', showEmail: true, showRegNo: false, allowRequestsFrom: 'Everyone' }
+  };
+
+  users.push(newUser);
+  saveUsers(users);
+  setCurrentUser(newUser);
+  return { ok: true };
+}
+
+// Verifies student email and password to log in
+function loginUser(email, password) {
+  var cleanEmail = email.trim().toLowerCase();
+  var user = getUsers().find(function(u) {
+    return u.email === cleanEmail && u.password === password;
+  });
+  if (!user) return { ok: false, msg: 'Wrong email or password.' };
+  setCurrentUser(user);
+  return { ok: true };
+}
+
+// Logs out the current student and goes to login page
+function logoutUser() {
+  clearCurrentUser();
+  window.location.href = '#/login';
+}
+
+// Redirects to login page if user is not logged in
+function requireAuth() {
+  initStorage();
+  var user = getCurrentUser();
+  if (!user) {
+    window.location.href = '#/login';
+    return null;
+  }
+  return user;
+}
+
+// Counts pending partner requests received by the user
+function getPendingCount(userId) {
+  return getRequests().filter(function(r) {
+    return r.receiverId === userId && r.status === 'Pending';
+  }).length;
+}
+
+// Renders the shared navigation bar and mobile toggle
+function renderNavbar(active) {
+  initStorage();
+  var nav = document.getElementById('navbar');
+  if (!nav) return;
+
+  var user = getCurrentUser();
+  var pending = user ? getPendingCount(user.id) : 0;
+
+  var links = '';
+  if (user) {
+    links = '' +
+      '<li><a href="#/dashboard" class="nav-link ' + (active === 'dashboard' ? 'active' : '') + '">📊 Dashboard</a></li>' +
+      '<li><a href="#/find" class="nav-link ' + (active === 'find' ? 'active' : '') + '">🔍 Find</a></li>' +
+      '<li><a href="#/requests" class="nav-link ' + (active === 'requests' ? 'active' : '') + '">📬 Requests ' + (pending ? '<span class="nav-badge">' + pending + '</span>' : '') + '</a></li>' +
+      '<li><a href="#/messages" class="nav-link ' + (active === 'messages' ? 'active' : '') + '">💬 Chat</a></li>' +
+      '<li><a href="#/profile" class="nav-link ' + (active === 'profile' ? 'active' : '') + '">👤 Profile</a></li>' +
+      '<li><a href="#/settings" class="nav-link ' + (active === 'settings' ? 'active' : '') + '">⚙️ Settings</a></li>' +
+      '<li><a href="#/admin" class="nav-link ' + (active === 'admin' ? 'active' : '') + '">🛡️ Reports</a></li>' +
+      '<li><button onclick="logoutUser()" class="btn btn-sm btn-outline">Logout</button></li>';
+  } else {
+    links = '' +
+      '<li><a href="#/index" class="nav-link">Home</a></li>' +
+      '<li><a href="#/login" class="btn btn-sm btn-outline">Login</a></li>' +
+      '<li><a href="#/signup" class="btn btn-sm btn-primary">Sign Up</a></li>';
+  }
+
+  nav.innerHTML = '' +
+    '<div class="container nav-wrap">' +
+      '<a href="' + (user ? '#/dashboard' : '#/index') + '" class="brand">🦁 StudyMate <span>LPU</span></a>' +
+      '<button class="nav-toggle" onclick="document.getElementById(\'navLinks\').classList.toggle(\'show\')">☰</button>' +
+      '<ul id="navLinks" class="nav-links">' + links + '</ul>' +
+    '</div>';
+}
+
+
+/*
+  StudyMate LPU - Profile Management Module
+  Handles editing personal details, subjects (learn/teach), and weekly availability grid.
+*/
+
+var DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+var SLOTS = ['Morning', 'Afternoon', 'Evening', 'Night'];
+var tempNeeds = [];
+var tempTeaches = [];
+var tempAvail = {};
+
+// Loads the current student's profile into the form
+function initProfilePage() {
+  var user = requireAuth();
+  if (!user) return;
+  renderNavbar('profile');
+
+  document.getElementById('nameInput').value = user.name;
+  document.getElementById('programInput').value = user.program;
+  document.getElementById('yearInput').value = user.year;
+  document.getElementById('avatarInput').value = user.avatar || '🎓';
+  document.getElementById('bioInput').value = user.bio || '';
+
+  var p = user.preferences || {};
+  document.getElementById('prefMode').value = p.mode || 'Both';
+  document.getElementById('prefLocation').value = p.location || 'Central Library';
+  document.getElementById('prefGroupSize').value = p.groupSize || '1-on-1';
+  document.getElementById('prefStyle').value = p.studyStyle || 'Discussion';
+  document.getElementById('prefLanguage').value = p.language || 'English';
+
+  tempNeeds = (user.subjectsNeedHelp || []).slice();
+  tempTeaches = (user.subjectsCanTeach || []).slice();
+  tempAvail = JSON.parse(JSON.stringify(user.availability || {}));
+
+  renderTags();
+  renderGrid();
+}
+
+// Draws the 7-day x 4-slot clickable availability table
+function renderGrid() {
+  var html = '<table class="avail-table"><tr><th>Slot</th>';
+  DAYS.forEach(function(d) { html += '<th>' + d + '</th>'; });
+  html += '</tr>';
+
+  SLOTS.forEach(function(s) {
+    html += '<tr><td><strong>' + s + '</strong></td>';
+    DAYS.forEach(function(d) {
+      var active = tempAvail[d] && tempAvail[d].indexOf(s) !== -1;
+      html += '<td class="avail-cell ' + (active ? 'active' : '') + '" onclick="toggleSlot(\'' + d + '\', \'' + s + '\')">' + (active ? '✓' : '—') + '</td>';
+    });
+    html += '</tr>';
+  });
+  document.getElementById('availabilityGrid').innerHTML = html + '</table>';
+}
+
+// Toggles a day and time slot in temporary availability
+function toggleSlot(day, slot) {
+  if (!tempAvail[day]) tempAvail[day] = [];
+  var idx = tempAvail[day].indexOf(slot);
+  if (idx === -1) tempAvail[day].push(slot);
+  else tempAvail[day].splice(idx, 1);
+  renderGrid();
+}
+
+// Adds a subject tag to Need Help or Can Teach list
+function addSubject(type) {
+  var input = document.getElementById(type === 'need' ? 'needInput' : 'teachInput');
+  var level = document.getElementById(type === 'need' ? 'needLevel' : 'teachLevel').value;
+  var name = input.value.trim();
+  if (!name) return;
+
+  var list = type === 'need' ? tempNeeds : tempTeaches;
+  list.push({ subject: name, level: level });
+  input.value = '';
+  renderTags();
+}
+
+// Removes a subject tag by index
+function removeSubject(type, index) {
+  if (type === 'need') tempNeeds.splice(index, 1);
+  else tempTeaches.splice(index, 1);
+  renderTags();
+}
+
+// Displays subject tags on the profile page
+function renderTags() {
+  var draw = function(list, type) {
+    return list.map(function(item, i) {
+      return '<span class="tag ' + type + '">' + item.subject + ' (' + item.level + ') <b onclick="removeSubject(\'' + type + '\',' + i + ')" style="cursor:pointer;">×</b></span>';
+    }).join('');
+  };
+  document.getElementById('needTags').innerHTML = draw(tempNeeds, 'need') || '<small>None added yet.</small>';
+  document.getElementById('teachTags').innerHTML = draw(tempTeaches, 'teach') || '<small>None added yet.</small>';
+}
+
+// Calculates profile completeness percentage (0 to 100)
+function getCompleteness(user) {
+  var score = 20;
+  if (user.bio && user.bio.length > 10) score += 20;
+  if (user.subjectsNeedHelp.length > 0) score += 20;
+  if (user.subjectsCanTeach.length > 0) score += 20;
+  if (Object.keys(user.availability || {}).length > 0) score += 20;
+  return score;
+}
+
+// Saves updated profile fields back to localStorage
+function saveProfile(event) {
+  event.preventDefault();
+  var user = getCurrentUser();
+  user.name = document.getElementById('nameInput').value.trim();
+  user.program = document.getElementById('programInput').value;
+  user.year = document.getElementById('yearInput').value;
+  user.avatar = document.getElementById('avatarInput').value.trim() || '🎓';
+  user.bio = document.getElementById('bioInput').value.trim();
+  user.subjectsNeedHelp = tempNeeds;
+  user.subjectsCanTeach = tempTeaches;
+  user.availability = tempAvail;
+  user.preferences = {
+    mode: document.getElementById('prefMode').value,
+    location: document.getElementById('prefLocation').value,
+    groupSize: document.getElementById('prefGroupSize').value,
+    studyStyle: document.getElementById('prefStyle').value,
+    language: document.getElementById('prefLanguage').value
+  };
+
+  var users = getUsers().map(function(u) { return u.id === user.id ? user : u; });
+  saveUsers(users);
+  setCurrentUser(user);
+
+  var notice = document.getElementById('saveNotice');
+  notice.style.display = 'block';
+  setTimeout(function() { notice.style.display = 'none'; }, 3000);
+}
+
+
+/*
+  StudyMate LPU - Matching & Discovery Module
+  Computes 0-100 match score (Subjects 40 + Availability 30 + Preferences 30),
+  renders student cards, filters results, and handles requests/reports.
+*/
+
+var selectedPartnerId = null;
+
+// Calculates total match score (out of 100) between two students
+function calculateMatchScore(me, other) {
+  var subScore = 0;
+  var myNeeds = me.subjectsNeedHelp.map(function(s) { return s.subject.toLowerCase(); });
+  var myTeaches = me.subjectsCanTeach.map(function(s) { return s.subject.toLowerCase(); });
+  var theirNeeds = other.subjectsNeedHelp.map(function(s) { return s.subject.toLowerCase(); });
+  var theirTeaches = other.subjectsCanTeach.map(function(s) { return s.subject.toLowerCase(); });
+
+  // 40 pts for Subject Synergy
+  if (myNeeds.some(function(s) { return theirTeaches.indexOf(s) !== -1; })) subScore += 20;
+  if (theirNeeds.some(function(s) { return myTeaches.indexOf(s) !== -1; })) subScore += 15;
+  if (myNeeds.some(function(s) { return theirNeeds.indexOf(s) !== -1; })) subScore += 5;
+
+  // 30 pts for Availability Overlap
+  var overlap = 0;
+  ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(function(day) {
+    var a = me.availability[day] || [];
+    var b = other.availability[day] || [];
+    a.forEach(function(slot) { if (b.indexOf(slot) !== -1) overlap++; });
+  });
+  var availScore = Math.min(overlap * 10, 30);
+
+  // 30 pts for Study Preferences
+  var prefScore = 0;
+  var mp = me.preferences || {}, op = other.preferences || {};
+  if (mp.mode === 'Both' || op.mode === 'Both' || mp.mode === op.mode) prefScore += 10;
+  if (mp.location === op.location) prefScore += 10;
+  if (mp.studyStyle === op.studyStyle) prefScore += 5;
+  if (mp.language === op.language) prefScore += 5;
+
+  return subScore + availScore + prefScore;
+}
+
+// Finds existing request status between current user and target user
+function getRelation(myId, otherId) {
+  return getRequests().find(function(r) {
+    return (r.senderId === myId && r.receiverId === otherId) ||
+           (r.senderId === otherId && r.receiverId === myId);
+  });
+}
+
+// Filters, scores, and sorts matching study partners
+function getMatches(me, filters) {
+  filters = filters || {};
+  var list = getUsers().filter(function(other) {
+    if (other.id === me.id) return false;
+    if (isUserBlocked(me.id, other.id)) return false;
+
+    var vis = (other.settings || {}).visibility;
+    var rel = getRelation(me.id, other.id);
+    if (vis === 'Hidden') return false;
+    if (vis === 'Only accepted partners' && (!rel || rel.status !== 'Accepted')) return false;
+
+    if (filters.search && other.name.toLowerCase().indexOf(filters.search.toLowerCase()) === -1) return false;
+    if (filters.program && filters.program !== 'All' && other.program !== filters.program) return false;
+    if (filters.year && filters.year !== 'All' && other.year !== filters.year) return false;
+    if (filters.mode && filters.mode !== 'All' && other.preferences.mode !== 'Both' && other.preferences.mode !== filters.mode) return false;
+    if (filters.style && filters.style !== 'All' && other.preferences.studyStyle !== filters.style) return false;
+    if (filters.day && filters.day !== 'All' && (!other.availability[filters.day] || other.availability[filters.day].length === 0)) return false;
+    if (filters.subject) {
+      var q = filters.subject.toLowerCase();
+      var allSubs = other.subjectsCanTeach.concat(other.subjectsNeedHelp).map(function(s) { return s.subject.toLowerCase(); });
+      if (!allSubs.some(function(s) { return s.indexOf(q) !== -1; })) return false;
+    }
+    return true;
+  });
+
+  var scored = list.map(function(u) {
+    return { user: u, score: calculateMatchScore(me, u), rel: getRelation(me.id, u.id) };
+  });
+
+  if (filters.minScore) {
+    scored = scored.filter(function(item) { return item.score >= Number(filters.minScore); });
+  }
+  scored.sort(function(a, b) { return b.score - a.score; });
+  return scored;
+}
+
+// Builds HTML card for a single student match
+function renderStudentCard(item, me) {
+  var u = item.user, rel = item.rel, set = u.settings || {};
+  var accepted = rel && rel.status === 'Accepted';
+
+  var teachTags = u.subjectsCanTeach.map(function(s) { return '<span class="tag teach">' + s.subject + ' (' + s.level + ')</span>'; }).join('');
+  var needTags = u.subjectsNeedHelp.map(function(s) { return '<span class="tag need">' + s.subject + ' (' + s.level + ')</span>'; }).join('');
+
+  var actionBtn = '';
+  if (accepted) actionBtn = '<a href="#/messages?partner=' + u.id + '" class="btn btn-sm btn-primary" style="flex:1;">💬 Chat</a>';
+  else if (rel && rel.status === 'Pending') actionBtn = '<button class="btn btn-sm btn-outline" disabled style="flex:1;">⏳ Pending</button>';
+  else if (set.allowRequestsFrom === 'Nobody') actionBtn = '<button class="btn btn-sm btn-outline" disabled style="flex:1;">Closed</button>';
+  else actionBtn = '<button onclick="openRequestModal(\'' + u.id + '\')" class="btn btn-sm btn-primary" style="flex:1;">🤝 Send Request</button>';
+
+  return '' +
+    '<div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">' +
+      '<div>' +
+        '<div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:10px;">' +
+          '<div style="display:flex; gap:10px; align-items:center;">' +
+            '<span style="font-size:2rem;">' + u.avatar + '</span>' +
+            '<div>' +
+              '<strong style="color:var(--secondary);">' + u.name + '</strong>' +
+              '<div style="font-size:0.78rem; color:var(--muted);">' + u.program + ' • ' + u.year + '</div>' +
+              (accepted && set.showEmail ? '<div style="font-size:0.75rem; color:var(--primary);">✉️ ' + u.email + '</div>' : '') +
+              (accepted && set.showRegNo ? '<div style="font-size:0.75rem; color:var(--muted);">🆔 ' + u.regNo + '</div>' : '') +
+            '</div>' +
+          '</div>' +
+          '<span class="badge badge-match">' + item.score + '% Match</span>' +
+        '</div>' +
+        '<p style="font-size:0.85rem; margin-bottom:10px;">' + u.bio + '</p>' +
+        '<div style="font-size:0.75rem; font-weight:600; color:var(--muted);">CAN TEACH</div>' +
+        '<div class="tag-list" style="margin-bottom:8px;">' + (teachTags || '<small>—</small>') + '</div>' +
+        '<div style="font-size:0.75rem; font-weight:600; color:var(--muted);">NEEDS HELP</div>' +
+        '<div class="tag-list" style="margin-bottom:10px;">' + (needTags || '<small>—</small>') + '</div>' +
+        '<div style="font-size:0.78rem; color:var(--muted); border-top:1px dashed var(--border); padding-top:8px;">' +
+          '📍 ' + u.preferences.mode + ' • 🏛️ ' + u.preferences.location + ' • 💡 ' + u.preferences.studyStyle +
+        '</div>' +
+      '</div>' +
+      '<div style="display:flex; gap:6px; margin-top:12px;">' +
+        actionBtn +
+        '<button onclick="openReportModal(\'' + u.id + '\', \'' + u.name + '\')" class="btn btn-sm btn-outline" title="Report or Block">🚩</button>' +
+      '</div>' +
+    '</div>';
+}
+
+// Opens request modal for sending an invite note
+function openRequestModal(id) {
+  selectedPartnerId = id;
+  document.getElementById('requestModal').classList.add('active');
+}
+
+// Sends and saves a new partner request
+function sendRequest() {
+  var me = getCurrentUser();
+  var msg = document.getElementById('requestMsg').value.trim();
+  var reqs = getRequests();
+  reqs.push({ id: 'r_' + Date.now(), senderId: me.id, receiverId: selectedPartnerId, message: msg, status: 'Pending', createdAt: new Date().toISOString() });
+  saveRequests(reqs);
+  document.getElementById('requestModal').classList.remove('active');
+  alert('Request sent!');
+  location.reload();
+}
+
+// Opens report/block modal
+function openReportModal(id, name) {
+  selectedPartnerId = id;
+  document.getElementById('reportName').textContent = name;
+  document.getElementById('reportModal').classList.add('active');
+}
+
+// Saves a report for admin review
+function submitReport(e) {
+  e.preventDefault();
+  var me = getCurrentUser();
+  var reports = getReports();
+  reports.unshift({
+    id: 'rep_' + Date.now(), reporterId: me.id, reportedUserId: selectedPartnerId,
+    reason: document.getElementById('reportReason').value,
+    description: document.getElementById('reportDesc').value.trim(),
+    status: 'Pending', createdAt: new Date().toISOString()
+  });
+  saveReports(reports);
+  document.getElementById('reportModal').classList.remove('active');
+  alert('Report submitted.');
+}
+
+// Blocks the selected student and reloads the list
+function blockSelectedUser() {
+  var me = getCurrentUser();
+  if (confirm('Block this student? They will be hidden from search and chat.')) {
+    blockUser(me.id, selectedPartnerId);
+    document.getElementById('reportModal').classList.remove('active');
+    location.reload();
+  }
+}
+
+
+/*
+  StudyMate LPU - Partner Requests Module
+  Handles Received, Sent, and Accepted tabs with Accept and Reject buttons.
+*/
+
+var currentTab = 'received';
+
+// Initializes the requests page
+function initRequestsPage() {
+  if (!requireAuth()) return;
+  renderNavbar('requests');
+  renderRequests();
+}
+
+// Switches active tab and redraws the list
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(function(b) {
+    b.classList.toggle('active', b.getAttribute('data-tab') === tab);
+  });
+  renderRequests();
+}
+
+// Renders cards for the selected request tab
+function renderRequests() {
+  var me = getCurrentUser();
+  var reqs = getRequests();
+  var users = getUsers();
+  var box = document.getElementById('requestsList');
+
+  var filtered = reqs.filter(function(r) {
+    if (currentTab === 'received') return r.receiverId === me.id;
+    if (currentTab === 'sent') return r.senderId === me.id;
+    return r.status === 'Accepted' && (r.senderId === me.id || r.receiverId === me.id);
+  });
+
+  if (filtered.length === 0) {
+    box.innerHTML = '<div class="empty-state"><h3>Nothing here yet!</h3><p>Explore partners to send or receive requests.</p></div>';
+    return;
+  }
+
+  box.innerHTML = filtered.map(function(r) {
+    var otherId = r.senderId === me.id ? r.receiverId : r.senderId;
+    var other = users.find(function(u) { return u.id === otherId; }) || { name: 'Student', program: 'LPU', avatar: '🎓' };
+    var badge = r.status === 'Accepted' ? 'badge-success' : (r.status === 'Rejected' ? 'badge-danger' : '');
+
+    var btns = '';
+    if (currentTab === 'received' && r.status === 'Pending') {
+      btns = '<button onclick="setStatus(\'' + r.id + '\', \'Accepted\')" class="btn btn-sm btn-primary">Accept</button> ' +
+             '<button onclick="setStatus(\'' + r.id + '\', \'Rejected\')" class="btn btn-sm btn-outline">Reject</button>';
+    } else if (r.status === 'Accepted') {
+      btns = '<a href="#/messages?partner=' + other.id + '" class="btn btn-sm btn-primary">💬 Chat</a>';
+    }
+
+    return '' +
+      '<div class="card" style="margin-bottom:12px;">' +
+        '<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">' +
+          '<div><strong>' + other.avatar + ' ' + other.name + '</strong> <small style="color:var(--muted);">(' + other.program + ')</small></div>' +
+          '<span class="badge ' + badge + '">' + r.status + '</span>' +
+        '</div>' +
+        (r.message ? '<p style="font-size:0.86rem; margin:8px 0; color:var(--muted);">"' + r.message + '"</p>' : '') +
+        '<div style="text-align:right; margin-top:8px;">' + btns + '</div>' +
+      '</div>';
+  }).join('');
+}
+
+// Updates a request status to Accepted or Rejected
+function setStatus(reqId, status) {
+  var reqs = getRequests().map(function(r) {
+    if (r.id === reqId) r.status = status;
+    return r;
+  });
+  saveRequests(reqs);
+  renderNavbar('requests');
+  renderRequests();
+}
+
+
+/*
+  StudyMate LPU - Messaging Module
+  Direct chat available only between mutually accepted study partners.
+*/
+
+var activePartnerId = null;
+
+// Initializes chat page and loads accepted partners
+function initMessagesPage() {
+  var me = requireAuth();
+  if (!me) return;
+  renderNavbar('messages');
+
+  var partners = getAcceptedPartners(me.id);
+  var paramId = new URLSearchParams((window.location.hash.split('?')[1] ? '?' + window.location.hash.split('?')[1] : '')).get('partner');
+  if (partners.length > 0) {
+    activePartnerId = (paramId && partners.some(function(p) { return p.id === paramId; })) ? paramId : partners[0].id;
+  }
+
+  renderSidebar(partners);
+  renderChat();
+}
+
+// Returns array of students who have an accepted request with me
+function getAcceptedPartners(myId) {
+  var ids = [];
+  getRequests().forEach(function(r) {
+    if (r.status === 'Accepted') {
+      if (r.senderId === myId) ids.push(r.receiverId);
+      if (r.receiverId === myId) ids.push(r.senderId);
+    }
+  });
+  return getUsers().filter(function(u) { return ids.indexOf(u.id) !== -1; });
+}
+
+// Draws the partner list on the left sidebar
+function renderSidebar(partners) {
+  var list = document.getElementById('partnerList');
+  if (partners.length === 0) {
+    list.innerHTML = '<p style="padding:16px; color:var(--muted); font-size:0.85rem;">No accepted partners yet.</p>';
+    return;
+  }
+  list.innerHTML = partners.map(function(p) {
+    return '<div class="chat-item ' + (p.id === activePartnerId ? 'active' : '') + '" onclick="selectPartner(\'' + p.id + '\')">' +
+      '<span style="font-size:1.4rem;">' + p.avatar + '</span>' +
+      '<div><strong>' + p.name + '</strong><div style="font-size:0.75rem; color:var(--muted);">' + p.program + '</div></div>' +
+    '</div>';
+  }).join('');
+}
+
+// Switches to a selected partner's conversation
+function selectPartner(id) {
+  activePartnerId = id;
+  renderSidebar(getAcceptedPartners(getCurrentUser().id));
+  renderChat();
+}
+
+// Draws the message bubbles for the active conversation
+function renderChat() {
+  var me = getCurrentUser();
+  var header = document.getElementById('chatHeader');
+  var box = document.getElementById('chatMessages');
+  var form = document.getElementById('chatForm');
+
+  if (!activePartnerId) {
+    header.innerHTML = '<strong>Select a partner</strong>';
+    box.innerHTML = '<div class="empty-state" style="margin:auto;">Accept a study partner request first to start chatting.</div>';
+    form.style.display = 'none';
+    return;
+  }
+
+  var partner = getUsers().find(function(u) { return u.id === activePartnerId; });
+  if (!partner) return;
+
+  header.innerHTML = '<strong>' + partner.avatar + ' ' + partner.name + '</strong>' +
+    '<button onclick="startMeeting()" class="btn btn-sm btn-primary">📹 Video Meet</button>';
+
+  if (isUserBlocked(me.id, partner.id)) {
+    box.innerHTML = '<div class="empty-state" style="margin:auto;">🚫 Chat disabled (user blocked).</div>';
+    form.style.display = 'none';
+    return;
+  }
+
+  form.style.display = 'flex';
+  var msgs = getMessages().filter(function(m) {
+    return (m.senderId === me.id && m.receiverId === partner.id) ||
+           (m.senderId === partner.id && m.receiverId === me.id);
+  });
+
+  box.innerHTML = msgs.map(function(m) {
+    var mine = m.senderId === me.id;
+    var time = new Date(m.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    var safeText = m.text.replace(/</g, '&lt;').replace(/(https?:\/\/[^\s]+)/g, '<a href="$1" target="_blank" style="text-decoration:underline; color:inherit;">$1</a>');
+    return '<div class="bubble ' + (mine ? 'sent' : 'received') + '">' + safeText + '<div class="bubble-time">' + time + '</div></div>';
+  }).join('');
+  box.scrollTop = box.scrollHeight;
+}
+
+// Saves a new message to localStorage and refreshes chat
+function sendMessage(e) {
+  e.preventDefault();
+  var input = document.getElementById('chatInput');
+  var text = input.value.trim();
+  if (!text || !activePartnerId) return;
+
+  var msgs = getMessages();
+  msgs.push({ id: 'm_' + Date.now(), senderId: getCurrentUser().id, receiverId: activePartnerId, text: text, timestamp: new Date().toISOString() });
+  saveMessages(msgs);
+  input.value = '';
+  renderChat();
+}
+
+// Posts an instant Jitsi Meet room link into the chat
+function startMeeting() {
+  var url = 'https://meet.jit.si/LPU-' + Math.floor(100000 + Math.random() * 900000);
+  var msgs = getMessages();
+  msgs.push({ id: 'm_' + Date.now(), senderId: getCurrentUser().id, receiverId: activePartnerId, text: '📹 Join study room: ' + url, timestamp: new Date().toISOString() });
+  saveMessages(msgs);
+  renderChat();
+  window.open(url, '_blank');
+}
+
+
+/*
+  StudyMate LPU - Settings & Privacy Module
+  Controls profile visibility, contact visibility, unblocking, and account deletion.
+*/
+
+// Loads current privacy toggles and blocked users list
+function initSettingsPage() {
+  var user = requireAuth();
+  if (!user) return;
+  renderNavbar('settings');
+
+  var s = user.settings || {};
+  document.getElementById('visibilitySelect').value = s.visibility || 'Everyone';
+  document.getElementById('allowRequestsSelect').value = s.allowRequestsFrom || 'Everyone';
+  document.getElementById('showEmailToggle').checked = s.showEmail !== false;
+  document.getElementById('showRegNoToggle').checked = !!s.showRegNo;
+  renderBlockedList();
+}
+
+// Saves privacy preferences to localStorage
+function saveSettings(e) {
+  e.preventDefault();
+  var user = getCurrentUser();
+  user.settings = {
+    visibility: document.getElementById('visibilitySelect').value,
+    allowRequestsFrom: document.getElementById('allowRequestsSelect').value,
+    showEmail: document.getElementById('showEmailToggle').checked,
+    showRegNo: document.getElementById('showRegNoToggle').checked
+  };
+  saveUsers(getUsers().map(function(u) { return u.id === user.id ? user : u; }));
+  setCurrentUser(user);
+
+  var notice = document.getElementById('settingsNotice');
+  notice.style.display = 'block';
+  setTimeout(function() { notice.style.display = 'none'; }, 3000);
+}
+
+// Displays students blocked by the current user
+function renderBlockedList() {
+  var me = getCurrentUser();
+  var users = getUsers();
+  var myBlocks = getBlocks().filter(function(b) { return b.blockerId === me.id; });
+  var box = document.getElementById('blockedList');
+
+  if (myBlocks.length === 0) {
+    box.innerHTML = '<small style="color:var(--muted);">No blocked students.</small>';
+    return;
+  }
+  box.innerHTML = myBlocks.map(function(b) {
+    var target = users.find(function(u) { return u.id === b.blockedId; }) || { name: 'Student' };
+    return '<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);">' +
+      '<span>' + target.name + '</span>' +
+      '<button onclick="handleUnblock(\'' + b.blockedId + '\')" class="btn btn-sm btn-outline">Unblock</button>' +
+    '</div>';
+  }).join('');
+}
+
+// Unblocks a student and refreshes the list
+function handleUnblock(targetId) {
+  unblockUser(getCurrentUser().id, targetId);
+  renderBlockedList();
+}
+
+// Deletes the current user's account and data from localStorage
+function deleteAccount() {
+  if (!confirm('Delete your account permanently?')) return;
+  var me = getCurrentUser();
+  saveUsers(getUsers().filter(function(u) { return u.id !== me.id; }));
+  saveRequests(getRequests().filter(function(r) { return r.senderId !== me.id && r.receiverId !== me.id; }));
+  saveMessages(getMessages().filter(function(m) { return m.senderId !== me.id && m.receiverId !== me.id; }));
+  clearCurrentUser();
+  window.location.href = '#/index';
+}
+
+</script>
+<script>
+const STUDYMATE_PAGES = {"index": {"html": "<nav id=\"navbar\" class=\"navbar\"></nav>\n\n  <header class=\"hero container\">\n    <span class=\"badge\">🦁 Lovely Professional University, Phagwara</span>\n    <h1>Find Your Ideal <span>Study Partner</span> at LPU</h1>\n    <p>Match with fellow students based on subjects you need help with, topics you can teach, weekly schedule, and campus study spots.</p>\n    <div style=\"display:flex; gap:10px; justify-content:center; flex-wrap:wrap;\">\n      <a href=\"#/signup\" class=\"btn btn-primary\">Get Started</a>\n      <a href=\"#/login\" class=\"btn btn-secondary\">Demo Login</a>\n    </div>\n  </header>\n\n  <section class=\"container grid-3\" style=\"margin-bottom:40px;\">\n    <div class=\"card\">\n      <h3>🎯 Smart 100-Pt Match</h3>\n      <p style=\"font-size:0.88rem; color:var(--muted);\">Scores partners by subject swap (40 pts), free time overlap (30 pts), and preferences (30 pts).</p>\n    </div>\n    <div class=\"card\">\n      <h3>📅 Weekly Schedule</h3>\n      <p style=\"font-size:0.88rem; color:var(--muted);\">Pick Morning, Afternoon, Evening, or Night slots from Monday to Sunday.</p>\n    </div>\n    <div class=\"card\">\n      <h3>🔒 Student Privacy</h3>\n      <p style=\"font-size:0.88rem; color:var(--muted);\">Email and registration numbers stay hidden until you accept a partner request.</p>\n    </div>\n  </section>", "scripts": ["renderNavbar('home');"]}, "login": {"html": "<nav id=\"navbar\" class=\"navbar\"></nav>\n\n  <main class=\"container\" style=\"max-width:420px; padding:32px 16px;\">\n    <div class=\"card\">\n      <h2 style=\"color:var(--secondary); margin-bottom:12px;\">Student Login</h2>\n      <div id=\"errBox\" class=\"error-box\"></div>\n\n      <form onsubmit=\"handleLogin(event)\">\n        <div class=\"form-group\">\n          <label class=\"form-label\">LPU Email</label>\n          <input type=\"email\" id=\"email\" class=\"form-control\" value=\"demo@lpu.in\" required>\n        </div>\n        <div class=\"form-group\">\n          <label class=\"form-label\">Password</label>\n          <input type=\"password\" id=\"password\" class=\"form-control\" value=\"123456\" required>\n        </div>\n        <button type=\"submit\" class=\"btn btn-primary btn-block\">Log In</button>\n      </form>\n\n      <div style=\"margin-top:16px; padding-top:12px; border-top:1px solid var(--border); text-align:center;\">\n        <small style=\"color:var(--muted);\">Demo: demo@lpu.in / 123456</small><br>\n        <button onclick=\"quickDemo()\" class=\"btn btn-sm btn-secondary\" style=\"margin-top:8px;\">⚡ Quick Demo Login</button>\n      </div>\n    </div>\n  </main>", "scripts": ["\n    renderNavbar('login');\n    function handleLogin(e) {\n      e.preventDefault();\n      var res = loginUser(document.getElementById('email').value, document.getElementById('password').value);\n      if (!res.ok) {\n        var box = document.getElementById('errBox');\n        box.textContent = res.msg;\n        box.style.display = 'block';\n        return;\n      }\n      window.location.href = '#/dashboard';\n    }\n    function quickDemo() {\n      loginUser('demo@lpu.in', '123456');\n      window.location.href = '#/dashboard';\n    }\n  "]}, "signup": {"html": "<nav id=\"navbar\" class=\"navbar\"></nav>\n\n  <main class=\"container\" style=\"max-width:440px; padding:32px 16px;\">\n    <div class=\"card\">\n      <h2 style=\"color:var(--secondary); margin-bottom:12px;\">Create LPU Account</h2>\n      <div id=\"errBox\" class=\"error-box\"></div>\n\n      <form onsubmit=\"handleSignup(event)\">\n        <div class=\"form-group\">\n          <label class=\"form-label\">Full Name</label>\n          <input type=\"text\" id=\"name\" class=\"form-control\" placeholder=\"Aman Sharma\" required>\n        </div>\n        <div class=\"form-group\">\n          <label class=\"form-label\">LPU Email (@lpu.in)</label>\n          <input type=\"email\" id=\"email\" class=\"form-control\" placeholder=\"name@lpu.in\" required>\n        </div>\n        <div class=\"form-group\">\n          <label class=\"form-label\">Registration Number</label>\n          <input type=\"text\" id=\"regNo\" class=\"form-control\" placeholder=\"12204592\" required>\n        </div>\n        <div class=\"grid-2\">\n          <div class=\"form-group\">\n            <label class=\"form-label\">Program</label>\n            <select id=\"program\" class=\"form-control\">\n              <option>B.Tech CSE</option><option>B.Tech IT</option><option>B.Tech ECE</option>\n              <option>BCA</option><option>MCA</option><option>MBA</option><option>B.Com (Hons)</option>\n            </select>\n          </div>\n          <div class=\"form-group\">\n            <label class=\"form-label\">Year</label>\n            <select id=\"year\" class=\"form-control\">\n              <option>1st Year</option><option>2nd Year</option><option selected>3rd Year</option><option>4th Year</option>\n            </select>\n          </div>\n        </div>\n        <div class=\"form-group\">\n          <label class=\"form-label\">Password (min 6 chars)</label>\n          <input type=\"password\" id=\"password\" class=\"form-control\" required>\n        </div>\n        <button type=\"submit\" class=\"btn btn-primary btn-block\">Sign Up</button>\n      </form>\n      <p style=\"text-align:center; margin-top:14px; font-size:0.85rem;\">Already have an account? <a href=\"#/login\" style=\"color:var(--primary); font-weight:600;\">Login</a></p>\n    </div>\n  </main>", "scripts": ["\n    renderNavbar('signup');\n    function handleSignup(e) {\n      e.preventDefault();\n      var res = signupUser(\n        document.getElementById('name').value,\n        document.getElementById('email').value,\n        document.getElementById('password').value,\n        document.getElementById('regNo').value,\n        document.getElementById('program').value,\n        document.getElementById('year').value\n      );\n      if (!res.ok) {\n        var box = document.getElementById('errBox');\n        box.textContent = res.msg;\n        box.style.display = 'block';\n        return;\n      }\n      window.location.href = '#/profile';\n    }\n  "]}, "dashboard": {"html": "<nav id=\"navbar\" class=\"navbar\"></nav>\n\n  <main class=\"container\" style=\"padding-bottom:40px;\">\n    <div class=\"page-head\">\n      <div>\n        <h1 id=\"welcomeText\">Welcome!</h1>\n        <p id=\"subText\" style=\"color:var(--muted); font-size:0.88rem;\"></p>\n      </div>\n      <a href=\"#/profile\" class=\"btn btn-outline btn-sm\">✏️ Edit Profile</a>\n    </div>\n\n    <div class=\"card\" style=\"margin-bottom:20px;\">\n      <div style=\"display:flex; justify-content:space-between; font-size:0.88rem; font-weight:600;\">\n        <span>Profile Completeness</span>\n        <span id=\"compText\" style=\"color:var(--primary);\">0%</span>\n      </div>\n      <div class=\"progress-bar\"><div id=\"compBar\" class=\"progress-fill\" style=\"width:0%\"></div></div>\n    </div>\n\n    <div class=\"grid-3\" style=\"margin-bottom:24px;\">\n      <div class=\"card\"><strong>🎯 New Matches</strong><div id=\"matchCount\" style=\"font-size:1.6rem; color:var(--primary); font-weight:700;\">0</div></div>\n      <div class=\"card\"><strong>📬 Pending Requests</strong><div id=\"pendingCount\" style=\"font-size:1.6rem; color:var(--secondary); font-weight:700;\">0</div></div>\n      <div class=\"card\"><strong>🤝 Accepted Partners</strong><div id=\"acceptedCount\" style=\"font-size:1.6rem; color:var(--success); font-weight:700;\">0</div></div>\n    </div>\n\n    <div class=\"page-head\">\n      <h2 style=\"font-size:1.2rem; color:var(--secondary);\">Top 3 Suggested Partners</h2>\n      <a href=\"#/find\" class=\"btn btn-sm btn-primary\">See All →</a>\n    </div>\n    <div id=\"topGrid\" class=\"grid-3\"></div>\n  </main>\n\n  <!-- Request & Report Modals -->\n  <div id=\"requestModal\" class=\"modal-overlay\">\n    <div class=\"modal\">\n      <h3>Send Partner Request</h3>\n      <textarea id=\"requestMsg\" class=\"form-control\" rows=\"3\" placeholder=\"Optional message...\" style=\"margin:12px 0;\"></textarea>\n      <div style=\"display:flex; gap:8px; justify-content:flex-end;\">\n        <button onclick=\"document.getElementById('requestModal').classList.remove('active')\" class=\"btn btn-sm btn-outline\">Cancel</button>\n        <button onclick=\"sendRequest()\" class=\"btn btn-sm btn-primary\">Send</button>\n      </div>\n    </div>\n  </div>\n\n  <div id=\"reportModal\" class=\"modal-overlay\">\n    <div class=\"modal\">\n      <h3>Report / Block <span id=\"reportName\"></span></h3>\n      <form onsubmit=\"submitReport(event)\">\n        <select id=\"reportReason\" class=\"form-control\" style=\"margin:10px 0;\">\n          <option>Spam</option><option>Inappropriate behavior</option><option>Fake profile</option>\n        </select>\n        <textarea id=\"reportDesc\" class=\"form-control\" rows=\"2\" placeholder=\"Reason...\" required style=\"margin-bottom:10px;\"></textarea>\n        <div style=\"display:flex; justify-content:space-between;\">\n          <button type=\"button\" onclick=\"blockSelectedUser()\" class=\"btn btn-sm btn-danger\">Block User</button>\n          <div style=\"display:flex; gap:6px;\">\n            <button type=\"button\" onclick=\"document.getElementById('reportModal').classList.remove('active')\" class=\"btn btn-sm btn-outline\">Cancel</button>\n            <button type=\"submit\" class=\"btn btn-sm btn-primary\">Submit</button>\n          </div>\n        </div>\n      </form>\n    </div>\n  </div>", "scripts": ["\n    var me = requireAuth();\n    if (me) {\n      renderNavbar('dashboard');\n      document.getElementById('welcomeText').textContent = 'Hello, ' + me.name + ' ' + me.avatar;\n      document.getElementById('subText').textContent = me.program + ' • ' + me.year;\n\n      var pct = getCompleteness(me);\n      document.getElementById('compText').textContent = pct + '%';\n      document.getElementById('compBar').style.width = pct + '%';\n\n      var matches = getMatches(me, {});\n      var reqs = getRequests();\n      document.getElementById('matchCount').textContent = matches.length;\n      document.getElementById('pendingCount').textContent = getPendingCount(me.id);\n      document.getElementById('acceptedCount').textContent = reqs.filter(function(r) {\n        return r.status === 'Accepted' && (r.senderId === me.id || r.receiverId === me.id);\n      }).length;\n\n      document.getElementById('topGrid').innerHTML = matches.slice(0, 3).map(function(item) {\n        return renderStudentCard(item, me);\n      }).join('') || '<div class=\"empty-state\">No matches found yet.</div>';\n    }\n  "]}, "profile": {"html": "<nav id=\"navbar\" class=\"navbar\"></nav>\n\n  <main class=\"container\" style=\"max-width:780px; padding-bottom:40px;\">\n    <div class=\"page-head\">\n      <h1>My Study Profile</h1>\n      <a href=\"#/dashboard\" class=\"btn btn-sm btn-outline\">← Back</a>\n    </div>\n\n    <div id=\"saveNotice\" class=\"success-box\">✓ Profile saved successfully!</div>\n\n    <form onsubmit=\"saveProfile(event)\" class=\"card\">\n      <div class=\"grid-2\">\n        <div class=\"form-group\"><label class=\"form-label\">Name</label><input id=\"nameInput\" class=\"form-control\" required></div>\n        <div class=\"form-group\"><label class=\"form-label\">Avatar (Emoji or URL)</label><input id=\"avatarInput\" class=\"form-control\"></div>\n        <div class=\"form-group\">\n          <label class=\"form-label\">Program</label>\n          <select id=\"programInput\" class=\"form-control\">\n            <option>B.Tech CSE</option><option>B.Tech IT</option><option>B.Tech ECE</option>\n            <option>BCA</option><option>MCA</option><option>B.Sc Data Science</option><option>MBA</option><option>B.Com (Hons)</option>\n          </select>\n        </div>\n        <div class=\"form-group\">\n          <label class=\"form-label\">Year</label>\n          <select id=\"yearInput\" class=\"form-control\"><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option></select>\n        </div>\n      </div>\n\n      <div class=\"form-group\">\n        <label class=\"form-label\">Bio</label>\n        <textarea id=\"bioInput\" class=\"form-control\" rows=\"2\"></textarea>\n      </div>\n\n      <hr style=\"margin:16px 0; border:none; border-top:1px solid var(--border);\">\n\n      <div class=\"form-group\">\n        <label class=\"form-label\">Subjects I Need Help With</label>\n        <div style=\"display:flex; gap:6px;\">\n          <input id=\"needInput\" class=\"form-control\" placeholder=\"e.g. Data Structures\">\n          <select id=\"needLevel\" class=\"form-control\" style=\"width:140px;\"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>\n          <button type=\"button\" onclick=\"addSubject('need')\" class=\"btn btn-sm btn-primary\">+</button>\n        </div>\n        <div id=\"needTags\" class=\"tag-list\"></div>\n      </div>\n\n      <div class=\"form-group\">\n        <label class=\"form-label\">Subjects I Can Teach</label>\n        <div style=\"display:flex; gap:6px;\">\n          <input id=\"teachInput\" class=\"form-control\" placeholder=\"e.g. Python\">\n          <select id=\"teachLevel\" class=\"form-control\" style=\"width:140px;\"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>\n          <button type=\"button\" onclick=\"addSubject('teach')\" class=\"btn btn-sm btn-secondary\">+</button>\n        </div>\n        <div id=\"teachTags\" class=\"tag-list\"></div>\n      </div>\n\n      <hr style=\"margin:16px 0; border:none; border-top:1px solid var(--border);\">\n\n      <label class=\"form-label\">Weekly Availability (Click to toggle)</label>\n      <div id=\"availabilityGrid\" style=\"overflow-x:auto;\"></div>\n\n      <hr style=\"margin:16px 0; border:none; border-top:1px solid var(--border);\">\n\n      <div class=\"grid-3\">\n        <div class=\"form-group\"><label class=\"form-label\">Mode</label><select id=\"prefMode\" class=\"form-control\"><option>Offline</option><option>Online</option><option>Both</option></select></div>\n        <div class=\"form-group\"><label class=\"form-label\">Location</label><select id=\"prefLocation\" class=\"form-control\"><option>Central Library</option><option>Block 34</option><option>Hostel</option><option>UniMall</option><option>Google Meet</option></select></div>\n        <div class=\"form-group\"><label class=\"form-label\">Group Size</label><select id=\"prefGroupSize\" class=\"form-control\"><option>1-on-1</option><option>Small Group</option></select></div>\n        <div class=\"form-group\"><label class=\"form-label\">Study Style</label><select id=\"prefStyle\" class=\"form-control\"><option>Quiet</option><option>Discussion</option><option>Quiz</option><option>Exam Sprint</option></select></div>\n        <div class=\"form-group\"><label class=\"form-label\">Language</label><select id=\"prefLanguage\" class=\"form-control\"><option>English</option><option>Hindi</option><option>Punjabi</option></select></div>\n      </div>\n\n      <button type=\"submit\" class=\"btn btn-primary btn-block\" style=\"margin-top:10px;\">💾 Save Profile</button>\n    </form>\n  </main>", "scripts": ["window.onload = initProfilePage;"]}, "find": {"html": "<nav id=\"navbar\" class=\"navbar\"></nav>\n\n  <main class=\"container\" style=\"padding-bottom:40px;\">\n    <div class=\"page-head\">\n      <h1>Find Study Partners</h1>\n      <button onclick=\"resetFilters()\" class=\"btn btn-sm btn-outline\">Reset Filters</button>\n    </div>\n\n    <div class=\"card grid-4\" style=\"margin-bottom:20px;\">\n      <input id=\"fSearch\" class=\"form-control\" placeholder=\"Search name...\" oninput=\"renderMatches()\">\n      <input id=\"fSubject\" class=\"form-control\" placeholder=\"Subject (e.g. DSA)...\" oninput=\"renderMatches()\">\n      <select id=\"fProgram\" class=\"form-control\" onchange=\"renderMatches()\">\n        <option value=\"All\">All Programs</option><option>B.Tech CSE</option><option>B.Tech IT</option><option>B.Tech ECE</option>\n        <option>BCA</option><option>MCA</option><option>B.Sc Data Science</option><option>MBA</option><option>B.Com (Hons)</option>\n      </select>\n      <select id=\"fYear\" class=\"form-control\" onchange=\"renderMatches()\">\n        <option value=\"All\">All Years</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option>\n      </select>\n      <select id=\"fDay\" class=\"form-control\" onchange=\"renderMatches()\">\n        <option value=\"All\">Any Day</option><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option><option>Sun</option>\n      </select>\n      <select id=\"fMode\" class=\"form-control\" onchange=\"renderMatches()\">\n        <option value=\"All\">Any Mode</option><option>Offline</option><option>Online</option>\n      </select>\n      <select id=\"fStyle\" class=\"form-control\" onchange=\"renderMatches()\">\n        <option value=\"All\">Any Style</option><option>Quiet</option><option>Discussion</option><option>Quiz</option><option>Exam Sprint</option>\n      </select>\n      <select id=\"fMin\" class=\"form-control\" onchange=\"renderMatches()\">\n        <option value=\"0\">Min Match: Any</option><option value=\"40\">40%+</option><option value=\"60\">60%+</option><option value=\"80\">80%+</option>\n      </select>\n    </div>\n\n    <div id=\"resultsGrid\" class=\"grid-3\"></div>\n  </main>\n\n  <div id=\"requestModal\" class=\"modal-overlay\">\n    <div class=\"modal\">\n      <h3>Send Partner Request</h3>\n      <textarea id=\"requestMsg\" class=\"form-control\" rows=\"3\" placeholder=\"Optional message...\" style=\"margin:12px 0;\"></textarea>\n      <div style=\"display:flex; gap:8px; justify-content:flex-end;\">\n        <button onclick=\"document.getElementById('requestModal').classList.remove('active')\" class=\"btn btn-sm btn-outline\">Cancel</button>\n        <button onclick=\"sendRequest()\" class=\"btn btn-sm btn-primary\">Send</button>\n      </div>\n    </div>\n  </div>\n\n  <div id=\"reportModal\" class=\"modal-overlay\">\n    <div class=\"modal\">\n      <h3>Report / Block <span id=\"reportName\"></span></h3>\n      <form onsubmit=\"submitReport(event)\">\n        <select id=\"reportReason\" class=\"form-control\" style=\"margin:10px 0;\">\n          <option>Spam</option><option>Inappropriate behavior</option><option>Fake profile</option>\n        </select>\n        <textarea id=\"reportDesc\" class=\"form-control\" rows=\"2\" placeholder=\"Reason...\" required style=\"margin-bottom:10px;\"></textarea>\n        <div style=\"display:flex; justify-content:space-between;\">\n          <button type=\"button\" onclick=\"blockSelectedUser()\" class=\"btn btn-sm btn-danger\">Block User</button>\n          <div style=\"display:flex; gap:6px;\">\n            <button type=\"button\" onclick=\"document.getElementById('reportModal').classList.remove('active')\" class=\"btn btn-sm btn-outline\">Cancel</button>\n            <button type=\"submit\" class=\"btn btn-sm btn-primary\">Submit</button>\n          </div>\n        </div>\n      </form>\n    </div>\n  </div>", "scripts": ["\n    var me = requireAuth();\n    if (me) { renderNavbar('find'); renderMatches(); }\n\n    function renderMatches() {\n      var list = getMatches(me, {\n        search: document.getElementById('fSearch').value,\n        subject: document.getElementById('fSubject').value,\n        program: document.getElementById('fProgram').value,\n        year: document.getElementById('fYear').value,\n        day: document.getElementById('fDay').value,\n        mode: document.getElementById('fMode').value,\n        style: document.getElementById('fStyle').value,\n        minScore: document.getElementById('fMin').value\n      });\n      document.getElementById('resultsGrid').innerHTML = list.map(function(i) {\n        return renderStudentCard(i, me);\n      }).join('') || '<div class=\"empty-state\" style=\"grid-column:1/-1;\">No matches yet, try changing filters.</div>';\n    }\n\n    function resetFilters() {\n      ['fSearch','fSubject'].forEach(function(id) { document.getElementById(id).value = ''; });\n      ['fProgram','fYear','fDay','fMode','fStyle'].forEach(function(id) { document.getElementById(id).value = 'All'; });\n      document.getElementById('fMin').value = '0';\n      renderMatches();\n    }\n  "]}, "requests": {"html": "<nav id=\"navbar\" class=\"navbar\"></nav>\n\n  <main class=\"container\" style=\"max-width:740px; padding-bottom:40px;\">\n    <div class=\"page-head\">\n      <h1>Partner Requests</h1>\n      <a href=\"#/find\" class=\"btn btn-sm btn-primary\">+ Find Partners</a>\n    </div>\n\n    <div class=\"tabs\">\n      <button class=\"tab-btn active\" data-tab=\"received\" onclick=\"switchTab('received')\">📥 Received</button>\n      <button class=\"tab-btn\" data-tab=\"sent\" onclick=\"switchTab('sent')\">📤 Sent</button>\n      <button class=\"tab-btn\" data-tab=\"accepted\" onclick=\"switchTab('accepted')\">🤝 Accepted</button>\n    </div>\n\n    <div id=\"requestsList\"></div>\n  </main>", "scripts": ["window.onload = initRequestsPage;"]}, "messages": {"html": "<nav id=\"navbar\" class=\"navbar\"></nav>\n\n  <main class=\"container\" style=\"padding-bottom:40px;\">\n    <div class=\"page-head\">\n      <h1>Partner Chat</h1>\n    </div>\n\n    <div class=\"chat-box\">\n      <aside id=\"partnerList\" class=\"chat-sidebar\"></aside>\n      <section class=\"chat-main\">\n        <div id=\"chatHeader\" class=\"chat-header\"></div>\n        <div id=\"chatMessages\" class=\"chat-messages\"></div>\n        <form id=\"chatForm\" class=\"chat-input\" onsubmit=\"sendMessage(event)\">\n          <input id=\"chatInput\" class=\"form-control\" placeholder=\"Type a message...\" required>\n          <button type=\"submit\" class=\"btn btn-primary btn-sm\">Send</button>\n        </form>\n      </section>\n    </div>\n  </main>", "scripts": ["window.onload = initMessagesPage;"]}, "settings": {"html": "<nav id=\"navbar\" class=\"navbar\"></nav>\n\n  <main class=\"container\" style=\"max-width:640px; padding-bottom:40px;\">\n    <div class=\"page-head\"><h1>Privacy & Settings</h1></div>\n    <div id=\"settingsNotice\" class=\"success-box\">✓ Settings updated!</div>\n\n    <form onsubmit=\"saveSettings(event)\" class=\"card\" style=\"margin-bottom:16px;\">\n      <div class=\"form-group\">\n        <label class=\"form-label\">Profile Visibility</label>\n        <select id=\"visibilitySelect\" class=\"form-control\">\n          <option value=\"Everyone\">Everyone</option>\n          <option value=\"Only accepted partners\">Only accepted partners</option>\n          <option value=\"Hidden\">Hidden</option>\n        </select>\n      </div>\n      <div class=\"form-group\">\n        <label class=\"form-label\">Who Can Send Requests</label>\n        <select id=\"allowRequestsSelect\" class=\"form-control\">\n          <option value=\"Everyone\">Everyone</option>\n          <option value=\"Nobody\">Nobody</option>\n        </select>\n      </div>\n      <div class=\"form-group\">\n        <label><input type=\"checkbox\" id=\"showEmailToggle\"> Show Email to accepted partners</label><br>\n        <label><input type=\"checkbox\" id=\"showRegNoToggle\"> Show Registration No to accepted partners</label>\n      </div>\n      <button type=\"submit\" class=\"btn btn-primary btn-sm\">Save Privacy</button>\n    </form>\n\n    <div class=\"card\" style=\"margin-bottom:16px;\">\n      <h3>Blocked Students</h3>\n      <div id=\"blockedList\" style=\"margin-top:8px;\"></div>\n    </div>\n\n    <div class=\"card\">\n      <h3 style=\"color:var(--danger);\">Delete Account</h3>\n      <p style=\"font-size:0.85rem; color:var(--muted); margin:6px 0 12px;\">Removes your profile and data from this browser.</p>\n      <button onclick=\"deleteAccount()\" class=\"btn btn-danger btn-sm\">Delete Account</button>\n    </div>\n  </main>", "scripts": ["window.onload = initSettingsPage;"]}, "admin": {"html": "<nav id=\"navbar\" class=\"navbar\"></nav>\n\n  <main class=\"container\" style=\"max-width:740px; padding-bottom:40px;\">\n    <div class=\"page-head\">\n      <h1>Admin Report Review</h1>\n    </div>\n    <div id=\"reportsList\"></div>\n  </main>", "scripts": ["\n    if (requireAuth()) {\n      renderNavbar('admin');\n      renderReports();\n    }\n\n    // Displays all submitted student reports\n    function renderReports() {\n      var reports = getReports();\n      var users = getUsers();\n      var box = document.getElementById('reportsList');\n\n      if (reports.length === 0) {\n        box.innerHTML = '<div class=\"empty-state\">No reports filed yet.</div>';\n        return;\n      }\n\n      box.innerHTML = reports.map(function(rep) {\n        var who = users.find(function(u) { return u.id === rep.reportedUserId; }) || { name: 'Student' };\n        var by = users.find(function(u) { return u.id === rep.reporterId; }) || { name: 'Student' };\n        return '' +\n          '<div class=\"card\" style=\"margin-bottom:12px;\">' +\n            '<div style=\"display:flex; justify-content:space-between;\">' +\n              '<strong>' + rep.reason + '</strong>' +\n              '<span class=\"badge\">' + rep.status + '</span>' +\n            '</div>' +\n            '<p style=\"font-size:0.85rem; margin:6px 0;\">Reported: <b>' + who.name + '</b> • By: ' + by.name + '</p>' +\n            '<p style=\"font-size:0.85rem; color:var(--muted);\">' + rep.description + '</p>' +\n            (rep.status === 'Pending' ? '<button onclick=\"resolveReport(\\'' + rep.id + '\\')\" class=\"btn btn-sm btn-primary\" style=\"margin-top:8px;\">Mark Reviewed</button>' : '') +\n          '</div>';\n      }).join('');\n    }\n\n    // Marks a report as reviewed\n    function resolveReport(id) {\n      saveReports(getReports().map(function(r) { if (r.id === id) r.status = 'Reviewed'; return r; }));\n      renderReports();\n    }\n  "]}};
+const ROUTE_TITLES = {index:'StudyMate LPU - Peer Study Partner Finder',login:'Login - StudyMate LPU',signup:'Sign Up - StudyMate LPU',dashboard:'Dashboard - StudyMate LPU',profile:'Profile - StudyMate LPU',find:'Find Partners - StudyMate LPU',requests:'Requests - StudyMate LPU',messages:'Messages - StudyMate LPU',settings:'Settings - StudyMate LPU',admin:'Reports - StudyMate LPU'};
+function currentRoute(){ const raw=location.hash.replace(/^#\/?/,''); const route=raw.split('?')[0]; return STUDYMATE_PAGES[route] ? route : 'index'; }
+function navigateTo(route){ location.hash = '#/' + route; }
+function renderApp(){
+  const route=currentRoute(); const page=STUDYMATE_PAGES[route];
+  document.title=ROUTE_TITLES[route] || ROUTE_TITLES.index;
+  document.getElementById('app').innerHTML=page.html;
+  // Re-run only this page's original inline setup after its markup exists.
+  page.scripts.forEach(code=>{ (0,eval)(code); });
+  if(typeof window.onload==='function'){ const handler=window.onload; window.onload=null; handler(); }
+  // Preserve query parameters such as the selected chat partner.
+  if(route==='messages'){
+    const query=location.hash.split('?')[1] || '';
+    const params=new URLSearchParams(query);
+    if(params.has('partner') && typeof openChat==='function') openChat(params.get('partner'));
+  }
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',renderApp);
+if(!location.hash) location.hash='#/index'; else renderApp();
+</script></body></html>
